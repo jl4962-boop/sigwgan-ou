@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated datasets (reproduce with: python -m scripts.generate_ou_data)
+/data/

@@ -1,0 +1,132 @@
+{
+  "main": {
+    "params": {
+      "theta": 1.0,
+      "mu": 0.0,
+      "sigma": 0.5
+    },
+    "train": {
+      "n_paths": 10000,
+      "mean_max_abs_z": 1.0951191948382162,
+      "mean_frac_abs_z_lt_2": 1.0,
+      "var_max_abs_z": 1.8723741648071923,
+      "var_frac_abs_z_lt_2": 1.0,
+      "acf_max_abs_err": 0.01513576502742725,
+      "acf_lag1": {
+        "empirical": 0.9804600105285698,
+        "theory": 0.9801986737449383
+      }
+    },
+    "test": {
+      "n_paths": 2000,
+      "mean_max_abs_z": 1.0977287052754103,
+      "mean_frac_abs_z_lt_2": 1.0,
+      "var_max_abs_z": 1.7136111057472196,
+      "var_frac_abs_z_lt_2": 1.0,
+      "acf_max_abs_err": 0.014913647784390915,
+      "acf_lag1": {
+        "empirical": 0.9804768719853735,
+        "theory": 0.9801986737449383
+      }
+    },
+    "ar1_baseline_samples": {
+      "n_paths": 2000,
+      "mean_max_abs_z": 1.584928491785449,
+      "mean_frac_abs_z_lt_2": 1.0,
+      "var_max_abs_z": 1.817590040035239,
+      "var_frac_abs_z_lt_2": 1.0,
+      "acf_max_abs_err": 0.01868309258786205,
+      "acf_lag1": {
+        "empirical": 0.9798077327918491,
+        "theory": 0.9801986737449383
+      }
+    },
+    "ar1_fit_on_train": {
+      "theta": 0.9858417466888727,
+      "mu": 0.0007348038104866551,
+      "sigma": 0.49924940269592327,
+      "b": 0.9804762706300708
+    },
+    "ar1_sampling_spread": {
+      "theta": {
+        "mean": 1.0002677100271842,
+        "std": 0.01521552767845761
+      },
+      "mu": {
+        "mean": -0.000264529096568632,
+        "std": 0.005256152453457786
+      },
+      "sigma": {
+        "mean": 0.49998932007821817,
+        "std": 0.0005176115146281559
+      },
+      "n_rep": 200,
+      "n_paths_per_rep": 10000
+    }
+  },
+  "slow": {
+    "params": {
+      "theta": 0.2,
+      "mu": 0.0,
+      "sigma": 0.5
+    },
+    "train": {
+      "n_paths": 10000,
+      "mean_max_abs_z": 0.41347230859245043,
+      "mean_frac_abs_z_lt_2": 1.0,
+      "var_max_abs_z": 1.4513421634255304,
+      "var_frac_abs_z_lt_2": 1.0,
+      "acf_max_abs_err": 0.004019781625113961,
+      "acf_lag1": {
+        "empirical": 0.9960637307267108,
+        "theory": 0.9960079894330415
+      }
+    },
+    "test": {
+      "n_paths": 2000,
+      "mean_max_abs_z": 0.7185873562334647,
+      "mean_frac_abs_z_lt_2": 1.0,
+      "var_max_abs_z": 1.424952338136472,
+      "var_frac_abs_z_lt_2": 1.0,
+      "acf_max_abs_err": 0.0021702218551630237,
+      "acf_lag1": {
+        "empirical": 0.996008445825619,
+        "theory": 0.9960079894330415
+      }
+    },
+    "ar1_baseline_samples": {
+      "n_paths": 2000,
+      "mean_max_abs_z": 1.3048959027044127,
+      "mean_frac_abs_z_lt_2": 1.0,
+      "var_max_abs_z": 1.3236402769214497,
+      "var_frac_abs_z_lt_2": 1.0,
+      "acf_max_abs_err": 0.003612032578442892,
+      "acf_lag1": {
+        "empirical": 0.9960896098589749,
+        "theory": 0.9960079894330415
+      }
+    },
+    "ar1_fit_on_train": {
+      "theta": 0.19083123222739212,
+      "mu": 0.0038505915618948644,
+      "sigma": 0.4992733425960628,
+      "b": 0.996190649410236
+    },
+    "ar1_sampling_spread": {
+      "theta": {
+        "mean": 0.20009782397634535,
+        "std": 0.006568942869855504
+      },
+      "mu": {
+        "mean": -0.001376012276414291,
+        "std": 0.026296380529286675
+      },
+      "sigma": {
+        "mean": 0.49998851109201553,
+        "std": 0.0005169953789349253
+      },
+      "n_rep": 200,
+      "n_paths_per_rep": 10000
+    }
+  }
+}
