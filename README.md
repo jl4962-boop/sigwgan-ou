@@ -31,3 +31,23 @@ train = load_split("main", "train")     # float32, (10000, 51, 1)
 
 Interface, design decisions and hand-off notes: **[docs/part1_ou_data.md](docs/part1_ou_data.md)**.
 Report drafts: [docs/report_ou_zh.md](docs/report_ou_zh.md), [docs/report_ou_en.md](docs/report_ou_en.md).
+
+## Part 2: differentiable signatures and loss
+
+```bash
+python -m pytest -q
+python -m scripts.validate_signatures --config main
+python -m scripts.validate_signatures --config slow
+```
+
+```python
+from sigwgan_ou.data import load_split
+from sigwgan_ou.signatures import SigWassersteinLoss
+criterion = SigWassersteinLoss(load_split("main", "train"), depth=3)
+# loss = criterion(generator(noise))  # output shape (batch, 51, 1)
+# loss.backward()
+```
+
+Pure PyTorch implementation of paper Eq. (7), with time and basepoint augmentation.
+See [Part 2 hand-off](docs/part2_signature_loss.md) for preprocessing, verification,
+integration, and limitations. Diagnostics go to `figures/part2/`.
