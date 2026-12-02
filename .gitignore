@@ -224,3 +224,12 @@ __marimo__/
 
 # Generated datasets (reproduce with: python -m scripts.generate_ou_data)
 /data/
+
+# Part 3: keep the final best checkpoints, logs and tuning tables; not intermediate weights or scratch runs
+/models/part3/**/final.pt
+/results/part3/sweeps/**/*.pt
+/results/part3/smoke/
+/results/part3/probe*/
+/results/part3/runs/
+/logs/
+/part3_outputs.zip

@@ -7,11 +7,17 @@ Learning Ornstein-Uhlenbeck path distributions using an LSTM generator and Signa
 sigwgan_ou/
   data/        Part 1: exact OU simulation, closed-form moments, empirical stats, dataset I/O
   baselines/   Part 1: AR(1) parametric OU baseline
+  signatures/  Part 2: differentiable signatures and the Sig-Wasserstein loss
+  models/      Part 3: LSTM generator
+  training/    Part 3: training objective, validation monitor, trainer, checkpoints
 scripts/       command-line entry points (run from the repo root with python -m scripts.<name>)
 tests/         pytest suite
 docs/          design notes and report drafts
 figures/       figures used in the report
 data/          generated datasets (git-ignored; reproduce with the scripts below)
+models/        Part 3: trained generator checkpoints
+results/       Part 3: tuning tables
+notebooks/     Colab runner for Part 3
 ```
 
 ## Part 1: OU data
@@ -51,3 +57,29 @@ criterion = SigWassersteinLoss(load_split("main", "train"), depth=3)
 Pure PyTorch implementation of paper Eq. (7), with time and basepoint augmentation.
 See [Part 2 hand-off](docs/part2_signature_loss.md) for preprocessing, verification,
 integration, and limitations. Diagnostics go to `figures/part2/`.
+
+## Part 3: LSTM generator and Sig-W1 training
+
+```bash
+python -m scripts.train_generator --config main --out results/part3/runs/main_s0      # one run
+python -m scripts.tune_generator --config main --stage all                            # tuning + final seeds
+python -m scripts.plot_part3                                                          # figures/part3/
+python -m scripts.sample_generator --checkpoint models/part3/main/seed0/best.pt \
+    --n 2000 --out data/part3/main/seed0_best_samples.pt                              # paths for Part 4
+bash scripts/run_part3_colab.sh setup|sweep|plots                                     # whole pipeline on a GPU
+```
+
+```python
+from sigwgan_ou.training import load_generator
+model, ckpt = load_generator("models/part3/main/seed0/best.pt")
+fake = model.sample(2000, seed=2026)    # float32, (2000, 51, 1), same layout as test.pt
+```
+
+Result on the validation split: on `main` the generator matches the marginals and the correlation
+structure to within sampling noise (3 seeds); on `slow` the correlation structure is right but the
+marginals are not (see section 8 of the hand-off).
+
+LSTM generator (`sigwgan_ou/models/`), training objective built on the Part 2 loss,
+validation monitor, trainer and checkpoints (`sigwgan_ou/training/`). Design, tuning
+results, trained models and limitations: **[docs/part3_lstm_training.md](docs/part3_lstm_training.md)**.
+Colab runner: `notebooks/part3_colab.ipynb`. Figures go to `figures/part3/`.
