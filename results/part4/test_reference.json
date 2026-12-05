@@ -1,0 +1,138 @@
+{
+  "main": {
+    "sha256": "fe9ebfb0bc5db155c82dbce0e50b9fd67d5175187da70a0654b701ac4a0d9436",
+    "meta": {
+      "format_version": 1,
+      "config": "main",
+      "process": "Ornstein-Uhlenbeck: dX = theta (mu - X) dt + sigma dW",
+      "params": {
+        "theta": 1.0,
+        "mu": 0.0,
+        "sigma": 0.5
+      },
+      "stationary_var": 0.125,
+      "grid": {
+        "T": 1.0,
+        "dt": 0.02,
+        "length": 51,
+        "times": "t_k = k * dt"
+      },
+      "x0": "stationary: N(mu, sigma^2 / (2 theta))",
+      "simulation": "exact Gaussian transition, float64 internally, stored as float32",
+      "dtype": "float32",
+      "layout": "(N, L, 1) values only, no time channel",
+      "device_used": "cpu",
+      "torch_version": "2.15.0+cpu",
+      "splits": {
+        "train": {
+          "file": "train.pt",
+          "shape": [
+            10000,
+            51,
+            1
+          ],
+          "seed": 0,
+          "sha256": "42437c0c242d08d22942f354e9e5a28047eb8e8024ccbeaf92382424651d0440"
+        },
+        "val": {
+          "file": "val.pt",
+          "shape": [
+            2000,
+            51,
+            1
+          ],
+          "seed": 1,
+          "sha256": "0d1fe76d528678f16d23590e59ff0903e4df0fe68005e7c2180ad7b7c457586a"
+        },
+        "test": {
+          "file": "test.pt",
+          "shape": [
+            2000,
+            51,
+            1
+          ],
+          "seed": 2,
+          "sha256": "fe9ebfb0bc5db155c82dbce0e50b9fd67d5175187da70a0654b701ac4a0d9436"
+        }
+      }
+    },
+    "summary": {
+      "mean": -0.0014808497824231417,
+      "var_avg": 0.12475081465514219,
+      "var_t0": 0.1203374202406831,
+      "acf_lag1": 0.9804768719853735,
+      "acf_lag10": 0.8248635446408751,
+      "ar1_theta": 0.9743898421286978,
+      "ar1_mu": 0.005207820523685346,
+      "ar1_sigma": 0.4960115094463891
+    }
+  },
+  "slow": {
+    "sha256": "34596b80242b1f78069ebe4b018f42b3a59bcdc1520377baa4302e32d94fcfc9",
+    "meta": {
+      "format_version": 1,
+      "config": "slow",
+      "process": "Ornstein-Uhlenbeck: dX = theta (mu - X) dt + sigma dW",
+      "params": {
+        "theta": 0.2,
+        "mu": 0.0,
+        "sigma": 0.5
+      },
+      "stationary_var": 0.625,
+      "grid": {
+        "T": 1.0,
+        "dt": 0.02,
+        "length": 51,
+        "times": "t_k = k * dt"
+      },
+      "x0": "stationary: N(mu, sigma^2 / (2 theta))",
+      "simulation": "exact Gaussian transition, float64 internally, stored as float32",
+      "dtype": "float32",
+      "layout": "(N, L, 1) values only, no time channel",
+      "device_used": "cpu",
+      "torch_version": "2.15.0+cpu",
+      "splits": {
+        "train": {
+          "file": "train.pt",
+          "shape": [
+            10000,
+            51,
+            1
+          ],
+          "seed": 0,
+          "sha256": "82da71db9a47bd7b08943d0e7f19e147571f729cb21e848af4cd01af20150c1c"
+        },
+        "val": {
+          "file": "val.pt",
+          "shape": [
+            2000,
+            51,
+            1
+          ],
+          "seed": 1,
+          "sha256": "c0c5d365309c71788b932ac4ef5d8acf84c459cd3fdd6b34408f10e6bbc0b0be"
+        },
+        "test": {
+          "file": "test.pt",
+          "shape": [
+            2000,
+            51,
+            1
+          ],
+          "seed": 2,
+          "sha256": "34596b80242b1f78069ebe4b018f42b3a59bcdc1520377baa4302e32d94fcfc9"
+        }
+      }
+    },
+    "summary": {
+      "mean": -0.005563754949016013,
+      "var_avg": 0.6149955181157759,
+      "var_t0": 0.6016871004907036,
+      "acf_lag1": 0.9960084458256191,
+      "acf_lag10": 0.9613273405490386,
+      "ar1_theta": 0.18858459186819604,
+      "ar1_mu": 0.027040935336859678,
+      "ar1_sigma": 0.4960811678542391
+    }
+  }
+}
