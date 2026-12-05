@@ -83,3 +83,25 @@ LSTM generator (`sigwgan_ou/models/`), training objective built on the Part 2 lo
 validation monitor, trainer and checkpoints (`sigwgan_ou/training/`). Design, tuning
 results, trained models and limitations: **[docs/part3_lstm_training.md](docs/part3_lstm_training.md)**.
 Colab runner: `notebooks/part3_colab.ipynb`. Figures go to `figures/part3/`.
+
+
+## Part 4: held-out test evaluation
+
+```bash
+python -m scripts.evaluate_generator --out results/part4_reproduced --threads 4
+python -m scripts.benchmark_part4 --out results/part4_reproduced/sampling_benchmark.json
+python -m scripts.plot_part4 --results results/part4_reproduced --out figures/part4_reproduced
+```
+
+Six frozen validation-selected models are evaluated on test data with fresh sampling
+seeds, a training-only fitted AR(1) baseline and independent exact-OU controls.
+**All test signature diagnostics use depth 5**: raw full-path and factorial-weighted
+level-3 dyadic-window distances are reported separately. Historical Part 3
+validation diagnostics/checkpoint selection are unchanged. Results are in
+`results/part4/`, figures in `figures/part4/`, and methods/results/limitations in
+[the English report](docs/part4_evaluation.md) and
+[中文讲解](docs/part4_evaluation_zh.md).
+
+The full matched **default-loss test ablation is not yet run**. Its reproducible
+training runner is `python -m scripts.train_part4_ablation --device cuda`; after
+training, evaluate with `--include-ablation` and a fresh output directory.
